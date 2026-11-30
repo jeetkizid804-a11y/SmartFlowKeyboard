@@ -70,7 +70,6 @@ object ClipboardRepo {
         if (idx == -1) return false
 
         if (folders.contains(clean)) {
-            // Merge into existing folder if same name already exists
             folders.removeAt(idx)
         } else {
             folders[idx] = clean
@@ -183,7 +182,6 @@ object ClipboardRepo {
 
 class SmartKeyboardService : InputMethodService() {
 
-    // Palette inspired by dark olive + cream + olive-green keyboard layout
     private val colBgMain = "#1D1B16"
     private val colBgBar = "#24211A"
     private val colKeyNormal = "#363227"
@@ -533,4 +531,8 @@ class SmartKeyboardService : InputMethodService() {
         folderBarRow.addView(spaceView(6))
         folderBarRow.addView(btnDeleteFolder)
         folderBarRow.addView(spaceView(6))
-        folderBarRow.addView(btnClearClips
+        folderBarRow.addView(btnClearClips)
+
+        val vScroll = ScrollView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MAT
